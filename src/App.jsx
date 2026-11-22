@@ -121,8 +121,8 @@ export default function App() {
           <footer>
             This project was coded by{' '}
             <a href="https://en.wikipedia.org/wiki/Elizabeth_I" target="_blank" rel="noopener noreferrer">Elizabeth</a>{' '}not the Queen but me and is{' '}
-            <a href="https://github.com/shecodesio/weather" target="_blank" rel="noopener noreferrer">open-sourced on GitHub</a>{' '}and{' '}
-            <a href="https://shecodes-weather.netlify.app/" target="_blank" rel="noopener noreferrer">hosted on Netlify</a>
+            <a href="https://github.com/Lizzyluv21/weatherapp" target="_blank" rel="noopener noreferrer">open-sourced on GitHub</a>{' '}and{' '}
+            <a href="https://weather-app-liza.netlify.app/" target="_blank" rel="noopener noreferrer">hosted on Netlify</a>
           </footer>
         </div>
         {weather?.provider === 'open-meteo' && <div className="data-credit">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>}
