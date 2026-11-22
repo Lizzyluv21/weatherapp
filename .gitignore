@@ -1,0 +1,43 @@
+# Dependencies and production output
+node_modules/
+dist/
+
+# Reference downloads, screenshots, and test output
+reference/
+test-results/
+playwright-report/
+coverage/
+.nyc_output/
+
+# Local environment variables (keep the documented template)
+.env
+.env.*
+.openai/
+!.env.example
+
+# Tool caches and logs
+.vite/
+.cache/
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+*.log
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+# Temporary files and deployment archives
+tmp/
+temp/
+*.tmp
+*.bak
+*.zip
+*.tar.gz

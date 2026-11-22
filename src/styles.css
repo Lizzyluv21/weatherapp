@@ -1,0 +1,32 @@
+body { background: #f9f7fe; }
+.App { margin: 60px auto; max-width: 800px; }
+.Weather { background: #fff; border-radius: 16px; box-shadow: 0 30px 50px #41326414; color: #878787; font-family: Cerebri-Sans, Helvetica, Arial, sans-serif; padding: 40px; }
+.Weather .logo { display: block; width: 150px; height: 42px; max-width: 100%; object-fit: cover; object-position: center 45%; }
+.Weather form { border-bottom: 1px solid #f9f7fe; margin-top: 40px; padding-bottom: 30px; }
+.Weather .search-input { background: #f9f7fe; border: none; border-radius: 6px; color: #27214266; display: inline-block; font-size: 16px; height: 50px; line-height: 20px; padding: 15px 20px; }
+.Weather .search-input::placeholder { color: #27214266; line-height: 20px; }
+.Weather .btn { background: #885df1; border: none; font-size: 16px; font-weight: 700; height: 50px; padding: 15px 0; }
+.Weather h1 { color: #272142; font-size: 38px; font-weight: 700; line-height: 48px; margin: 20px 0 10px; }
+.Weather ul { margin: 0; padding: 0; }
+.Weather li { color: #27214266; font-size: 16px; font-weight: 500; line-height: 20px; list-style: none; margin-bottom: 5px; }
+.Weather li strong { color: #f65282; font-weight: 400; }
+.Weather .temperature { color: #212121; font-size: 80px; font-weight: 700; line-height: 1; margin-left: 10px; }
+.Weather canvas { margin: 10px 0; }
+.Weather .unit { color: #212121; font-size: 28px; font-weight: 400; line-height: 1; position: relative; top: -34px; }
+.WeatherInfo { margin-top: 20px; }
+.WeatherInfo .temperature-container { align-items: center; margin-top: 30px; }
+.weather-icon { display: contents; }
+.WeatherForecast { border-bottom: 1px solid #f9f7fe; margin: 40px 0; padding-bottom: 50px; text-align: center; }
+.WeatherForecast .forecast-time { color: #27214266; font-size: 16px; line-height: 20px; text-align: center; }
+.WeatherForecast .forecast-temperature { color: #f65282; font-size: 18px; font-style: normal; font-weight: 700; line-height: 1.5; }
+.WeatherForecast .forecast-temperature-min { margin-left: 10px; opacity: .6; }
+.Weather .WeatherForecast canvas { display: block; margin: 20px auto; }
+.Weather footer { color: #27214266; font-size: 14px; line-height: 18px; margin-top: 40px; text-align: center; }
+.Weather footer a { color: #885df1; }
+.Weather .search-input:focus-visible { outline: 2px solid #885df1; outline-offset: 2px; box-shadow: none; }
+.Weather .btn:focus-visible, .retry-button:focus-visible { outline: 2px solid #272142; outline-offset: 3px; }
+.search-error { color: #bb2553; font-size: 14px; margin: 16px 0 0; }
+.loading-weather { align-items: center; color: #878197; display: flex; justify-content: center; min-height: 364px; }
+.retry-button { background: #f9f7fe; border: 1px solid #885df1; border-radius: 6px; color: #885df1; padding: 10px 20px; }
+.data-credit { color: #878197; font: 12px Helvetica, Arial, sans-serif; margin-top: 18px; text-align: center; }
+.data-credit a { color: #885df1; }
