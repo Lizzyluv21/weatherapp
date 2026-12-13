@@ -35,25 +35,6 @@ function WeatherInfo({ weather }) {
   );
 }
 
-function WeatherForecast({ weather }) {
-  return (
-    <div className="WeatherForecast row" aria-label="Five-day forecast">
-      {weather.forecast.map(day => (
-        <div className="col" key={day.date.toISOString()}>
-          <div className="WeatherForecastPreview">
-            <div className="forecast-time">{day.date.toLocaleDateString('en-US', { weekday: 'short', ...(weather.timezone ? { timeZone: weather.timezone } : {}) })}</div>
-            <WeatherIcon icon={day.icon} size={38} description={day.description} />
-            <div className="forecast-temperature">
-              <span className="forecast-temperature-max">{Math.round(day.maximum)}°</span>
-              <span className="forecast-temperature-min">{Math.round(day.minimum)}°</span>
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function App() {
   const [query, setQuery] = useState('');
   const [weather, setWeather] = useState(null);
@@ -112,7 +93,7 @@ export default function App() {
           </form>
           {error && <p className="search-error" role="alert">{error}</p>}
           <div aria-live="polite" aria-busy={loading}>
-            {weather ? <><WeatherInfo weather={weather} /><WeatherForecast weather={weather} /></> : (
+            {weather ? <WeatherInfo weather={weather} /> : (
               <div className="loading-weather" role="status">
                 {loading ? 'Loading weather…' : <button className="retry-button" onClick={() => search(query.trim() || 'San Francisco')}>Try again</button>}
               </div>
@@ -130,3 +111,7 @@ export default function App() {
     </main>
   );
 }
+
+
+
+
