@@ -31,11 +31,8 @@ const sheCodesIcons = {
 
 async function getSheCodesWeather(city, signal) {
   const params = new URLSearchParams({ query: city, key: apiKey, units: 'metric' });
-  const [current, forecast] = await Promise.all([
-    getJson(`https://api.shecodes.io/weather/v1/current?${params}`, signal),
-    getJson(`https://api.shecodes.io/weather/v1/forecast?${params}`, signal),
-  ]);
-  if (!current.city || !current.temperature || !forecast.daily?.length) {
+  const current = await getJson(`https://api.shecodes.io/weather/v1/current?${params}`, signal);
+  if (!current.city || !current.temperature) {
     throw new Error(`We couldn't find “${city}”. Please try another city.`);
   }
   return {
@@ -46,13 +43,6 @@ async function getSheCodesWeather(city, signal) {
     wind: current.wind.speed,
     description: current.condition.description,
     icon: sheCodesIcons[current.condition.icon] || 'CLOUDY',
-    forecast: forecast.daily.slice(0, 5).map(day => ({
-      date: new Date(day.time * 1000),
-      maximum: day.temperature.maximum,
-      minimum: day.temperature.minimum,
-      icon: sheCodesIcons[day.condition.icon] || 'CLOUDY',
-      description: day.condition.description,
-    })),
     provider: 'shecodes',
   };
 }
@@ -68,13 +58,11 @@ export async function getWeather(city, signal) {
     latitude: location.latitude,
     longitude: location.longitude,
     current: 'temperature_2m,relative_humidity_2m,is_day,weather_code,wind_speed_10m',
-    daily: 'weather_code,temperature_2m_max,temperature_2m_min',
     timezone: 'auto',
-    forecast_days: '5',
     wind_speed_unit: 'kmh',
   });
   const data = await getJson(`https://api.open-meteo.com/v1/forecast?${params}`, signal);
-  if (!data.current || data.daily?.time?.length !== 5) {
+  if (!data.current) {
     throw new Error('Weather is temporarily unavailable. Please try again.');
   }
   return {
@@ -85,12 +73,6 @@ export async function getWeather(city, signal) {
     humidity: data.current.relative_humidity_2m,
     wind: data.current.wind_speed_10m,
     ...conditionFor(data.current.weather_code, data.current.is_day === 1),
-    forecast: data.daily.time.map((date, index) => ({
-      date: new Date(`${date}T12:00:00Z`),
-      maximum: data.daily.temperature_2m_max[index],
-      minimum: data.daily.temperature_2m_min[index],
-      ...conditionFor(data.daily.weather_code[index]),
-    })),
     provider: 'open-meteo',
   };
 }
